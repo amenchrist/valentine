@@ -1,3 +1,8 @@
+:root {
+  --font-primary: var(--font-playfair);
+}
+
+
 html, body {
   margin: 0;
   padding: 0;
@@ -58,7 +63,7 @@ html, body {
 }
 
 .name {
-  font-family: 'Brush Script MT', cursive;
+  font-family: var(--font-primary), serif;
   font-size: 50px;
   margin-bottom: 8px;
 }

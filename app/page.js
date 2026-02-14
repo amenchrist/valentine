@@ -123,7 +123,7 @@ export default function Home() {
 
           
           <div className="content">
-            <Typography className="name" style={{fontSize:'100px', fontFamily: 'MV Boli, cursive'}} mb={1}>
+            <Typography className="name" style={{fontSize:'100px', fontFamily: 'MV Boli'}} mb={1}>
               LISA
             </Typography>
             <Typography variant="h6" mb={2}>

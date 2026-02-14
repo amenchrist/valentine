@@ -123,7 +123,7 @@ export default function Home() {
 
           
           <div className="content">
-            <Typography className="name" sx={{fontSize:'100px', fontFamily: 'var(--font-primary)'}} mb={1}>
+            <Typography className="name" sx={{fontSize:'100px', fontFamily: 'var(--font-primary)', }} mb={1}>
               LISA
             </Typography>
             <Typography variant="h6" mb={2}>
@@ -142,7 +142,7 @@ export default function Home() {
                   }, 300)
                 }}
               >
-                Yes
+                Yes 🥰
               </Button>
 
               <Button
@@ -154,7 +154,7 @@ export default function Home() {
                   transform: `translate(${noPos.x}px, ${noPos.y}px)`,
                 }}
               >
-                No
+                No 😒
               </Button>
             </Box>
           </div>

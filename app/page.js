@@ -1,65 +1,132 @@
-import Image from "next/image";
+'use client'
+
+import { useState, useEffect } from 'react'
+import { Button, Box, Typography } from '@mui/material'
 
 export default function Home() {
+  const [noPos, setNoPos] = useState({ x: 0, y: 0 })
+  const [accepted, setAccepted] = useState(false)
+  const [confetti, setConfetti] = useState([])
+
+  const images = [
+    '1.jpeg',
+    '2.jpeg',
+    '3.jpeg',
+    '4.jpeg',
+    '6.jpeg',
+    '5.jpeg',
+  ]
+
+  const [slideIndex, setSlideIndex] = useState(0)
+
+  useEffect(() => {
+    if (!accepted) return
+
+    const interval = setInterval(() => {
+      setSlideIndex((i) => (i + 1) % images.length)
+    }, 3000)
+
+    return () => clearInterval(interval)
+  }, [accepted])
+
+  function flee() {
+    const maxX = window.innerWidth / 2 - 120
+    const maxY = window.innerHeight / 2 - 120
+
+    const x = Math.random() * maxX * (Math.random() > 0.5 ? 1 : -1)
+    const y = Math.random() * maxY * (Math.random() > 0.5 ? 1 : -1)
+
+    setNoPos({ x, y })
+  }
+
+  useEffect(() => {
+    if (!accepted) return
+    if (confetti.length > 0) return
+
+    const pieces = Array.from({ length: 160 }).map(() => ({
+      left: Math.random() * 100,
+      drift: (Math.random() - 0.5) * 200,
+      delay: Math.random() * 1,
+      duration: 6 + Math.random() * 4,
+    }))
+
+    setConfetti(pieces)
+  }, [accepted, confetti])
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <Box className="container">
+      {accepted && (
+        <>
+          <div className="confetti">
+            {confetti.map((c, i) => (
+              <span
+                key={i}
+                style={{
+                  left: `${c.left}vw`,
+                  '--drift': `${c.drift}px`,
+                  '--delay': `${c.delay}s`,
+                  '--duration': `${c.duration}s`,
+                }}
+              />
+            ))}
+          </div>
+
+          <Box className="love-popup">
+            <div className="slideshow">
+              {images.map((src, i) => (
+                <img
+                  key={i}
+                  src={src}
+                  className={i === slideIndex ? 'active' : ''}
+                  alt="love"
+                  height={'500px'}
+                />
+              ))}
+            </div>
+            <Typography>
+              With you, everything feels warmer, softer, brighter, happier,
+              and so so much more... yes I'll be your valentine and thank you for being mine 💖
+            </Typography>
+          </Box>
+        </>
+      )}
+
+      {!accepted && (
+        <div className="heart">
+
+          
+          <div className="content">
+            <Typography className="name" style={{fontSize:'100px', fontFamily: 'MV Boli, cursive'}} mb={1}>
+              LISA
+            </Typography>
+            <Typography variant="h6" mb={2}>
+              Will you be my valentine?
+            </Typography>
+
+            <Box className="buttons">
+              <Button
+                variant="contained"
+                color="error"
+                onClick={() => setAccepted(true)}
+              >
+                Yes
+              </Button>
+
+              <Button
+                variant="contained"
+                color="secondary"
+                className="no"
+                onMouseEnter={flee}
+                style={{
+                  transform: `translate(${noPos.x}px, ${noPos.y}px)`,
+                }}
+              >
+                No
+              </Button>
+            </Box>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+      )}
+    </Box>
+  )
 }

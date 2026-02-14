@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Button, Box, Typography } from '@mui/material'
 
 export default function Home() {
   const [noPos, setNoPos] = useState({ x: 0, y: 0 })
   const [accepted, setAccepted] = useState(false)
-  const [confetti, setConfetti] = useState([])
+  const [confetti, setConfetti] = useState([]);
+
+  const audioRef = useRef(null)
 
   const images = [
     '1.jpeg',
@@ -53,6 +55,28 @@ export default function Home() {
     setConfetti(pieces)
   }, [accepted, confetti])
 
+  function fadeInAudio(audio, target = 0.6, duration = 2000) {
+    if (!audio) return
+
+    audio.volume = 0
+    audio.play()
+
+    const steps = 30
+    const stepTime = duration / steps
+    const volumeStep = target / steps
+
+    let currentStep = 0
+
+    const interval = setInterval(() => {
+      currentStep++
+      audio.volume = Math.min(volumeStep * currentStep, target)
+
+      if (currentStep >= steps) {
+        clearInterval(interval)
+      }
+    }, stepTime)
+  }
+
   return (
     <Box className="container">
       {accepted && (
@@ -87,8 +111,11 @@ export default function Home() {
               With you, everything feels warmer, softer, brighter, happier,
               and so so much more... yes I'll be your valentine and thank you for being mine 💖
             </Typography>
+            <audio ref={audioRef} src="Infinity-chorus.mp3" loop />
           </Box>
         </>
+        
+        
       )}
 
       {!accepted && (
@@ -107,7 +134,13 @@ export default function Home() {
               <Button
                 variant="contained"
                 color="error"
-                onClick={() => setAccepted(true)}
+                onClick={() => {
+                  setAccepted(true)
+
+                  setTimeout(() => {
+                    fadeInAudio(audioRef.current)
+                  }, 300)
+                }}
               >
                 Yes
               </Button>
